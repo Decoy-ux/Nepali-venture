@@ -1,0 +1,14 @@
+{
+  "name": "nepal-venture",
+  "version": "1.0.0",
+  "description": "Nepal Venture \u2014 AI-assisted venture evaluation, founder refinement, investor discovery, and startup ecosystem platform for Nepal",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node test/smoke.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

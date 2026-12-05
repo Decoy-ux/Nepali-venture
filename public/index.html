@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nepal Venture — Ideas into opportunity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <div class="brand-mark" aria-hidden="true">N</div>
+        <div>
+          <div class="brand-title">Nepal Venture <span class="nepali-tag">नेपाल भेन्चर</span></div>
+          <div class="brand-sub">Ideas, capital &amp; connections across Nepal</div>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+        <button class="nav-btn active" data-tab="panel">Explore ventures</button>
+        <button class="nav-btn" data-tab="submit">Submit a venture</button>
+        <button class="nav-btn" data-tab="ideate">Venture studio</button>
+        <button class="nav-btn" data-tab="events">Ecosystem</button>
+        <button class="nav-btn" data-tab="queue">Review reports</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <span id="statusPill" class="status-pill">Checking AI...</span>
+        <button id="openConfigBtn" class="btn btn-ghost btn-sm" title="Configure Gemini & Gmail">⚙ Config</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- TAB 1: FUND PANEL & RANKED SHOWCASE -->
+    <section id="tab-panel" class="tab-panel active">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <span class="eyebrow">A home for Nepal’s next ventures</span>
+          <h1>Good ideas deserve a way forward.</h1>
+          <p>Nepal Venture helps founders shape early ideas into stronger businesses. Get a thoughtful evaluation, sharpen your plan, meet potential backers, and find the people and places that can help you move forward.</p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" data-goto="submit">Present your venture <span aria-hidden="true">↗</span></button>
+            <button class="btn btn-secondary" data-goto="ideate">Open venture studio</button>
+          </div>
+        </div>
+        <div class="hero-stats" id="heroStats">
+          <div class="stat-box">
+            <span class="stat-label">Ventures submitted</span>
+            <strong class="stat-val" id="statIdeas">—</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Funding interest</span>
+            <strong class="stat-val" id="statPledged">—</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Reviews in progress</span>
+            <strong class="stat-val" id="statScheduled">—</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Reports delivered</span>
+            <strong class="stat-val" id="statCompleted">—</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" id="filterSearch" class="input" placeholder="Search ideas, cities, sectors, founders..." />
+        <select id="filterSector" class="input">
+          <option value="">All Sectors</option>
+          <option>AgriTech</option>
+          <option>FinTech &amp; Remittance</option>
+          <option>Hydro &amp; Clean Energy</option>
+          <option>Tourism &amp; Hospitality</option>
+          <option>HealthTech</option>
+          <option>EdTech</option>
+          <option>SaaS &amp; AI Outsourcing</option>
+          <option>E-Commerce &amp; Logistics</option>
+          <option>CivicTech</option>
+          <option>Manufacturing &amp; Crafts</option>
+        </select>
+        <select id="filterProvince" class="input">
+          <option value="">All Provinces</option>
+          <option>Koshi</option>
+          <option>Madhesh</option>
+          <option>Bagmati</option>
+          <option>Gandaki</option>
+          <option>Lumbini</option>
+          <option>Karnali</option>
+          <option>Sudurpashchim</option>
+          <option>Diaspora</option>
+        </select>
+        <select id="filterStage" class="input">
+          <option value="">All Stages</option>
+          <option>Idea</option>
+          <option>Prototype</option>
+          <option>MVP</option>
+          <option>Revenue</option>
+        </select>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>Discover ventures</h2>
+          <p class="muted">Explore founder submissions, compare their potential, and see where the community is showing interest.</p>
+        </div>
+      </div>
+
+      <div id="ideasGrid" class="ideas-grid"></div>
+    </section>
+
+    <!-- TAB 2: STRUCTURED IDEA SUBMISSION -->
+    <section id="tab-submit" class="tab-panel">
+      <div class="panel-card form-shell">
+        <div class="form-header">
+          <span class="eyebrow">Structured Nepal Venture Format</span>
+          <h2>Submit Your Idea for Gemini Ranking &amp; Fund Panel Review</h2>
+          <p class="muted">A clear structure helps Gemini AI and Fund Panelists accurately score your case, market size in Nepal, and national impact—and prepares your 2–4 day deep refinement report.</p>
+        </div>
+
+        <form id="ideaForm" class="structured-form">
+          <fieldset class="form-section">
+            <legend>1. Founder &amp; Location Details</legend>
+            <div class="grid-2">
+              <label class="field">
+                <span>Founder Full Name *</span>
+                <input name="founder_name" class="input" required placeholder="e.g., Rojina Maharjan" />
+              </label>
+              <label class="field">
+                <span>Gmail / Email (for 2–4 day Deep Feedback) *</span>
+                <input name="founder_email" type="email" class="input" required placeholder="e.g., rojina@gmail.com" />
+              </label>
+              <label class="field">
+                <span>City / Municipality *</span>
+                <input name="city" class="input" required placeholder="e.g., Kathmandu, Pokhara, Biratnagar..." />
+              </label>
+              <label class="field">
+                <span>Province *</span>
+                <select name="province" class="input" required>
+                  <option value="">Select Province</option>
+                  <option>Bagmati</option>
+                  <option>Gandaki</option>
+                  <option>Koshi</option>
+                  <option>Madhesh</option>
+                  <option>Lumbini</option>
+                  <option>Karnali</option>
+                  <option>Sudurpashchim</option>
+                  <option>Diaspora</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>2. Venture Identity &amp; Funding Ask</legend>
+            <div class="grid-2">
+              <label class="field">
+                <span>Idea / Venture Title *</span>
+                <input name="title" class="input" required placeholder="e.g., PahadFresh Logistics" />
+              </label>
+              <label class="field">
+                <span>One-Line Tagline *</span>
+                <input name="tagline" class="input" required placeholder="e.g., Cold-chain micro-vans linking hill farms to valley hotels" />
+              </label>
+              <label class="field">
+                <span>Sector *</span>
+                <select name="sector" class="input" required>
+                  <option value="">Select Sector</option>
+                  <option>AgriTech</option>
+                  <option>FinTech &amp; Remittance</option>
+                  <option>Hydro &amp; Clean Energy</option>
+                  <option>Tourism &amp; Hospitality</option>
+                  <option>HealthTech</option>
+                  <option>EdTech</option>
+                  <option>SaaS &amp; AI Outsourcing</option>
+                  <option>E-Commerce &amp; Logistics</option>
+                  <option>CivicTech</option>
+                  <option>Manufacturing &amp; Crafts</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Current Stage *</span>
+                <select name="stage" class="input" required>
+                  <option>Idea</option>
+                  <option>Prototype</option>
+                  <option>MVP</option>
+                  <option>Revenue</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Team Size</span>
+                <input name="team_size" type="number" min="1" value="2" class="input" />
+              </label>
+              <label class="field">
+                <span>Funding Needed (NPR)</span>
+                <input name="funding_needed_npr" type="number" min="0" step="50000" value="2500000" class="input" />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>3. Structured Venture Case (Evaluated by Gemini AI)</legend>
+            <label class="field">
+              <span>Problem Statement (Specific pain point in Nepal) *</span>
+              <textarea name="problem_statement" rows="3" class="input" required placeholder="Describe who faces this problem in Nepal, how severe it is, and why current alternatives fail..."></textarea>
+            </label>
+            <label class="field">
+              <span>Proposed Solution &amp; How It Works *</span>
+              <textarea name="solution_summary" rows="3" class="input" required placeholder="Explain your product/service, technology, and why it fits Nepal's infrastructure..."></textarea>
+            </label>
+            <div class="grid-2">
+              <label class="field">
+                <span>Target Market Size (TAM / SAM in NPR or USD) *</span>
+                <textarea name="target_market_size" rows="3" class="input" required placeholder="Estimate total target customers in Nepal (or global/diaspora) and annual market size..."></textarea>
+              </label>
+              <label class="field">
+                <span>Business Model &amp; Revenue *</span>
+                <textarea name="business_model" rows="3" class="input" required placeholder="How do you charge (subscription, commission, B2B license, pay-per-use) and unit margins?"></textarea>
+              </label>
+            </div>
+            <label class="field">
+              <span>Probable Benefit to Nepal (Jobs, Exports, Import Substitution, Rural Impact) *</span>
+              <textarea name="nepal_benefit" rows="3" class="input" required placeholder="How does this strengthen Nepal's economy, communities, environment, or local skills?"></textarea>
+            </label>
+            <div class="grid-2">
+              <label class="field">
+                <span>Current Traction / Validation (Optional)</span>
+                <input name="traction_notes" class="input" placeholder="e.g., 40 user interviews, 1 pilot cooperative, working prototype..." />
+              </label>
+              <label class="field">
+                <span>2–4 Day Deep Analysis &amp; Gmail Schedule *</span>
+                <select name="feedback_delay_days" class="input">
+                  <option value="2">2 Days (48 hrs Deep Gemini Review + Gmail)</option>
+                  <option value="3" selected>3 Days (72 hrs Deep Gemini Review + Gmail)</option>
+                  <option value="4">4 Days (96 hrs Deep Gemini Review + Gmail)</option>
+                </select>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-footer">
+            <div id="submitNotice" class="muted">Instant Gemini rating + automatic 2–4 day Deep Analysis scheduling.</div>
+            <button type="submit" id="submitIdeaBtn" class="btn btn-primary btn-lg">Submit &amp; Rank with Gemini AI</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 3: IDEATE & REFINE STUDIO -->
+    <section id="tab-ideate" class="tab-panel">
+      <div class="ideate-layout">
+        <aside class="panel-card ideate-sidebar">
+          <h3>Select Concept to Refine</h3>
+          <p class="muted small">Chat with Gemini Venture Mentor to sharpen your market size, Nepal benefit, or pivot—and apply improvements back to your ranked pitch.</p>
+          <label class="field">
+            <span>Active Idea Context</span>
+            <select id="ideateIdeaSelect" class="input"></select>
+          </label>
+          <div id="ideateContextSummary" class="context-card"></div>
+
+          <div class="quick-prompts">
+            <div class="small muted">Quick Ideation Prompts:</div>
+            <button class="chip-btn" data-prompt="Help me calculate a credible bottom-up Nepal TAM and SAM in NPR for this concept.">Estimate Nepal TAM/SAM</button>
+            <button class="chip-btn" data-prompt="How can we amplify the measurable benefit to Nepal so the Fund Panel scores us higher?">Boost Nepal Benefit</button>
+            <button class="chip-btn" data-prompt="Suggest 3 creative business model tweaks or B2B partnerships suited for Nepal's market.">Refine Business Model</button>
+            <button class="chip-btn" data-prompt="Who should we look for as a co-founder and what is our 30-day validation sprint?">30-Day Validation Plan</button>
+          </div>
+
+          <div id="quickEditBox" class="quick-edit-box hidden">
+            <h4>Update &amp; Re-Rank Pitch</h4>
+            <label class="field small">
+              <span>Refined Market Size</span>
+              <textarea id="editMarket" rows="2" class="input"></textarea>
+            </label>
+            <label class="field small">
+              <span>Refined Nepal Benefit</span>
+              <textarea id="editBenefit" rows="2" class="input"></textarea>
+            </label>
+            <button id="saveRefineBtn" class="btn btn-primary btn-sm" style="width:100%;">Save &amp; Re-Score with Gemini</button>
+          </div>
+        </aside>
+
+        <div class="panel-card ideate-chat">
+          <div class="chat-header">
+            <div>
+              <h3>Nepal Venture Studio</h3>
+              <span class="muted small">Ask anything: brainstorm new ideas, test assumptions, or refine an existing pitch.</span>
+            </div>
+          </div>
+          <div id="chatMessages" class="chat-messages"></div>
+          <form id="ideateForm" class="chat-input-row">
+            <input id="ideateInput" class="input" placeholder="Ask Gemini Mentor to brainstorm, critique, or refine your concept..." required />
+            <button type="submit" id="ideateSendBtn" class="btn btn-primary">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: EVENTS & PROBABLE MEETUP PLACES -->
+    <section id="tab-events" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Real-World Networking Across Nepal</span>
+          <h2>Startup Events &amp; Probable Places to Meet Builders</h2>
+          <p class="muted">Find pitch nights, co-founder mixers, and the best coworking hubs &amp; tech cafés across Nepal to meet collaborators and investors.</p>
+        </div>
+        <div class="filter-inline">
+          <select id="eventsCityFilter" class="input">
+            <option value="">All Cities in Nepal</option>
+            <option>Kathmandu</option>
+            <option>Lalitpur</option>
+            <option>Pokhara</option>
+            <option>Biratnagar</option>
+            <option>Bharatpur</option>
+          </select>
+          <button id="toggleEventFormBtn" class="btn btn-primary">+ Host / Post Event</button>
+        </div>
+      </div>
+
+      <div id="newEventCard" class="panel-card hidden" style="margin-bottom: 20px;">
+        <h3>Post a Nepal Startup or Builder Meetup</h3>
+        <form id="eventForm" class="grid-3" style="margin-top: 12px;">
+          <input name="title" class="input" placeholder="Event Title *" required />
+          <select name="category" class="input" required>
+            <option>Co-Founder Mixer</option>
+            <option>Pitch &amp; Demo</option>
+            <option>Hackathon / Ideation</option>
+            <option>Sector Summit</option>
+            <option>Startup Forum</option>
+          </select>
+          <input name="city" class="input" placeholder="City (e.g., Kathmandu) *" required />
+          <input name="venue" class="input" placeholder="Venue / Hub Name *" required />
+          <input name="date_label" class="input" placeholder="Date (e.g., Dec 28, 2026) *" required />
+          <input name="time_label" class="input" placeholder="Time (e.g., 4:00 PM - 6:30 PM) *" required />
+          <input name="organizer" class="input" placeholder="Organizer / Community *" required />
+          <input name="description" class="input span-2" placeholder="What happens at this meetup? *" required />
+          <button type="submit" class="btn btn-primary">Publish Event</button>
+        </form>
+      </div>
+
+      <div class="two-col-events">
+        <div>
+          <h3 class="col-title">Upcoming Networking Events</h3>
+          <div id="eventsList" class="stack-list"></div>
+        </div>
+        <div>
+          <h3 class="col-title">Probable Places to Meet New People &amp; Co-Founders</h3>
+          <div id="placesList" class="stack-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 2-4 DAY DEEP FEEDBACK QUEUE & GMAIL OUTBOX -->
+    <section id="tab-queue" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Automated 2–4 Day Analysis &amp; Gmail Pipeline</span>
+          <h2>Scheduled Deep Concept Reviews &amp; Gmail Delivery Log</h2>
+          <p class="muted">Every submission is scheduled for a 2–4 day deep Gemini analysis to refine the concept and email a structured roadmap to the founder's Gmail. You can also trigger any review immediately to test.</p>
+        </div>
+        <button id="runDueBtn" class="btn btn-secondary">Process Due Jobs Now</button>
+      </div>
+
+      <div class="two-col-events">
+        <div>
+          <h3 class="col-title">2–4 Day Deep Analysis Schedule</h3>
+          <div id="queueList" class="stack-list"></div>
+        </div>
+        <div>
+          <h3 class="col-title">Gmail Delivery &amp; Outbox Preview</h3>
+          <div id="outboxList" class="stack-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- IDEA DETAIL & FUND PANEL MODAL -->
+  <div id="ideaModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="closeIdeaModalBackdrop"></div>
+    <div class="modal-dialog">
+      <button class="modal-close" id="closeIdeaModalBtn" aria-label="Close">✕</button>
+      <div id="ideaModalBody"></div>
+    </div>
+  </div>
+
+  <!-- CONFIG MODAL -->
+  <div id="configModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="closeConfigBackdrop"></div>
+    <div class="modal-dialog modal-sm">
+      <button class="modal-close" id="closeConfigBtn" aria-label="Close">✕</button>
+      <h3>AI evaluation &amp; email settings</h3>
+      <p class="muted small">Configure keys in <code>.env</code> permanently, or enter them here for your active server session.</p>
+      <form id="configForm" class="stack-form">
+        <label class="field">
+          <span>Gemini API Key</span>
+          <input name="geminiApiKey" type="password" class="input" placeholder="AIza..." />
+        </label>
+        <label class="field">
+          <span>Gemini Model</span>
+          <input name="geminiModel" class="input" value="gemini-4-hydrogen" />
+        </label>
+        <label class="field">
+          <span>Gmail Address (Sender)</span>
+          <input name="gmailUser" type="email" class="input" placeholder="yourname@gmail.com" />
+        </label>
+        <label class="field">
+          <span>Gmail App Password (16 chars)</span>
+          <input name="gmailAppPassword" type="password" class="input" placeholder="xxxx xxxx xxxx xxxx" />
+        </label>
+        <button type="submit" class="btn btn-primary">Apply Session Config</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
